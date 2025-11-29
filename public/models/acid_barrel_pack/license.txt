@@ -1,0 +1,11 @@
+Model Information:
+* title:	Acid Barrel Pack
+* source:	https://sketchfab.com/3d-models/acid-barrel-pack-0b0b05f3f70545978cfa64cc9076ea03
+* author:	Elite Big Speakerman (https://sketchfab.com/EvesStudio2008)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Acid Barrel Pack" (https://sketchfab.com/3d-models/acid-barrel-pack-0b0b05f3f70545978cfa64cc9076ea03) by Elite Big Speakerman (https://sketchfab.com/EvesStudio2008) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
