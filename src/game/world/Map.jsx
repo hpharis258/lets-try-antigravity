@@ -18,7 +18,7 @@ export function Map() {
 
             {/* Building 1 (House) */}
             <RigidBody type="fixed" colliders="trimesh">
-                <primitive object={house.scene} position={[-10, 0, -10]} scale={0.5} />
+                <primitive object={house.scene} position={[-10, 0, -10]} scale={2} />
             </RigidBody>
 
             {/* Building 2 (Placeholder box for now, maybe duplicate house?) */}

@@ -34,19 +34,36 @@ export function NetworkManager() {
 
         socket.on('playerLeft', (id) => {
             setPlayers((prev) => {
-                const newPlayers = { ...prev }
-                delete newPlayers[id]
-                return newPlayers
+                const next = { ...prev }
+                delete next[id]
+                return next
             })
         })
 
+        socket.on('bots', (bots) => {
+            useGameStore.getState().setBots(bots)
+        })
+
+        socket.on('playerDied', () => {
+            useGameStore.getState().setIsDead(true)
+        })
+
+        socket.on('playerRespawned', () => {
+            useGameStore.getState().setIsDead(false)
+        })
+
         return () => {
-            socket.disconnect()
             socket.off('connect')
+            socket.off('disconnect')
             socket.off('players')
             socket.off('playerJoined')
             socket.off('playerMoved')
             socket.off('playerLeft')
+            socket.off('playerLeft')
+            socket.off('bots')
+            socket.off('playerDied')
+            socket.off('playerRespawned')
+            socket.disconnect()
         }
     }, [])
 
@@ -55,7 +72,7 @@ export function NetworkManager() {
             {Object.values(players).map((player) => {
                 if (player.id === socket.id) return null // Don't render self
                 return (
-                    <mesh key={player.id} position={[player.position.x, player.position.y, player.position.z]}>
+                    <mesh key={player.id} position={[player.position.x, player.position.y, player.position.z]} userData={{ id: player.id, type: 'player' }}>
                         <capsuleGeometry args={[0.5, 1.8]} />
                         <meshStandardMaterial color="red" />
                     </mesh>
